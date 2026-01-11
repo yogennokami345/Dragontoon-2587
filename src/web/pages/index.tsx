@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Star, Eye, Flame, Sparkles, Crown, ChevronLeft, ChevronRight, Menu, X, Instagram, Twitter, MessageCircle, Youtube } from "lucide-react";
+import { Star, Eye, Flame, Sparkles, Crown, ChevronLeft, ChevronRight, Menu, X, Instagram, Twitter, MessageCircle, Youtube, Check, Zap, Shield, Clock } from "lucide-react";
 
 // Type definitions
 interface MangaData {
@@ -291,32 +291,99 @@ const Navigation = () => {
   );
 };
 
-// VIP Section
+// VIP Section - Premium Eye-catching Design
 const VIPSection = () => (
-  <section className="mx-4 md:mx-0 rounded-2xl overflow-hidden bg-gradient-to-r from-amber-900/40 via-yellow-900/30 to-orange-900/40 border border-amber-600/30">
-    <div className="px-6 py-8 md:px-12 md:py-10 flex flex-col md:flex-row items-center justify-between gap-6">
-      <div className="flex items-center gap-4">
-        <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-400 to-orange-500 flex items-center justify-center shadow-lg shadow-amber-500/30">
-          <Crown size={32} className="text-white" />
-        </div>
-        <div>
-          <h3 className="text-xl md:text-2xl font-bold text-amber-100">Torne-se VIP</h3>
-          <p className="text-amber-200/70 text-sm md:text-base">Desbloqueie benefícios exclusivos</p>
+  <section className="mx-4 md:mx-0 relative overflow-hidden">
+    {/* Outer glow effect */}
+    <div className="absolute -inset-1 bg-gradient-to-r from-amber-500/20 via-yellow-400/30 to-orange-500/20 rounded-3xl blur-xl animate-pulse" />
+    
+    {/* Main container */}
+    <div className="relative rounded-2xl overflow-hidden bg-gradient-to-br from-amber-950 via-[#1a1206] to-orange-950 border-2 border-amber-500/40 shadow-2xl shadow-amber-900/50">
+      {/* Decorative background elements */}
+      <div className="absolute inset-0 overflow-hidden">
+        <div className="absolute top-0 left-0 w-96 h-96 bg-gradient-radial from-amber-500/20 to-transparent rounded-full -translate-x-1/2 -translate-y-1/2" />
+        <div className="absolute bottom-0 right-0 w-80 h-80 bg-gradient-radial from-orange-500/15 to-transparent rounded-full translate-x-1/3 translate-y-1/3" />
+        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-amber-600/5 via-transparent to-transparent" />
+        {/* Subtle grid pattern */}
+        <div className="absolute inset-0 opacity-5" style={{ backgroundImage: 'linear-gradient(rgba(251, 191, 36, 0.3) 1px, transparent 1px), linear-gradient(90deg, rgba(251, 191, 36, 0.3) 1px, transparent 1px)', backgroundSize: '40px 40px' }} />
+      </div>
+      
+      <div className="relative px-6 py-10 md:px-12 md:py-14">
+        <div className="flex flex-col lg:flex-row items-center gap-8">
+          
+          {/* Left side: Crown badge and heading */}
+          <div className="flex flex-col items-center lg:items-start text-center lg:text-left gap-4">
+            {/* Animated Crown Badge */}
+            <div className="relative">
+              <div className="absolute inset-0 bg-gradient-to-br from-amber-400 to-orange-500 rounded-2xl blur-lg animate-pulse opacity-60" />
+              <div className="relative w-20 h-20 md:w-24 md:h-24 rounded-2xl bg-gradient-to-br from-amber-400 via-yellow-400 to-orange-500 flex items-center justify-center shadow-2xl shadow-amber-500/50 border-2 border-amber-300/30">
+                <Crown size={40} className="text-amber-950 drop-shadow-lg md:w-12 md:h-12" strokeWidth={2.5} />
+                {/* Sparkle accents */}
+                <div className="absolute -top-1 -right-1 w-4 h-4 bg-white rounded-full animate-ping opacity-60" />
+                <div className="absolute -top-1 -right-1 w-3 h-3 bg-amber-200 rounded-full" />
+              </div>
+            </div>
+            
+            <div>
+              <div className="flex items-center justify-center lg:justify-start gap-2 mb-1">
+                <span className="px-3 py-1 bg-gradient-to-r from-amber-500/30 to-orange-500/30 text-amber-300 text-xs font-bold uppercase tracking-wider rounded-full border border-amber-500/30">
+                  ✦ Exclusivo ✦
+                </span>
+              </div>
+              <h3 className="text-2xl md:text-4xl font-black bg-gradient-to-r from-amber-200 via-yellow-200 to-amber-300 bg-clip-text text-transparent drop-shadow-sm">
+                Torne-se VIP
+              </h3>
+              <p className="text-amber-300/80 text-sm md:text-base mt-1">
+                Eleve sua experiência ao próximo nível
+              </p>
+            </div>
+          </div>
+          
+          {/* Center: Benefits grid */}
+          <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-lg">
+            <div className="flex items-center gap-3 bg-amber-500/10 rounded-xl px-4 py-3 border border-amber-500/20 backdrop-blur-sm hover:border-amber-400/40 transition-colors group">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <Shield size={20} className="text-amber-300" />
+              </div>
+              <span className="text-amber-100 text-sm font-medium">Experiência sem anúncios</span>
+            </div>
+            
+            <div className="flex items-center gap-3 bg-amber-500/10 rounded-xl px-4 py-3 border border-amber-500/20 backdrop-blur-sm hover:border-amber-400/40 transition-colors group">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <Clock size={20} className="text-amber-300" />
+              </div>
+              <span className="text-amber-100 text-sm font-medium">Acesso antecipado a capítulos</span>
+            </div>
+            
+            <div className="flex items-center gap-3 bg-amber-500/10 rounded-xl px-4 py-3 border border-amber-500/20 backdrop-blur-sm hover:border-amber-400/40 transition-colors group">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <Zap size={20} className="text-amber-300" />
+              </div>
+              <span className="text-amber-100 text-sm font-medium">Downloads ilimitados</span>
+            </div>
+            
+            <div className="flex items-center gap-3 bg-amber-500/10 rounded-xl px-4 py-3 border border-amber-500/20 backdrop-blur-sm hover:border-amber-400/40 transition-colors group">
+              <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-amber-500/30 to-orange-500/30 flex items-center justify-center flex-shrink-0 group-hover:scale-110 transition-transform">
+                <Crown size={20} className="text-amber-300" />
+              </div>
+              <span className="text-amber-100 text-sm font-medium">Distintivo VIP exclusivo</span>
+            </div>
+          </div>
+          
+          {/* Right side: CTA Button */}
+          <div className="flex flex-col items-center gap-3">
+            <div className="relative group">
+              {/* Button glow effect */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-amber-400 via-yellow-400 to-orange-400 rounded-xl blur-md opacity-70 group-hover:opacity-100 transition-opacity animate-pulse" />
+              <button className="relative px-10 py-4 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-500 hover:from-amber-300 hover:via-yellow-300 hover:to-amber-400 text-amber-950 font-black text-lg rounded-xl transition-all duration-300 hover:scale-105 shadow-xl shadow-amber-500/40 flex items-center gap-2 border border-amber-300/50">
+                <Crown size={20} strokeWidth={3} />
+                Seja VIP
+              </button>
+            </div>
+            <span className="text-amber-400/60 text-xs">Cancele quando quiser</span>
+          </div>
         </div>
       </div>
-      <div className="flex flex-wrap gap-4 text-sm text-amber-100/80">
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 bg-amber-400 rounded-full" />
-          Experiência sem anúncios
-        </div>
-        <div className="flex items-center gap-2">
-          <span className="w-2 h-2 bg-amber-400 rounded-full" />
-          Acesso antecipado a novos capítulos
-        </div>
-      </div>
-      <button className="px-8 py-3 bg-gradient-to-r from-amber-500 to-orange-500 hover:from-amber-400 hover:to-orange-400 text-black font-bold rounded-xl transition-all duration-300 hover:scale-105 shadow-lg shadow-amber-500/30 whitespace-nowrap">
-        Seja VIP
-      </button>
     </div>
   </section>
 );
